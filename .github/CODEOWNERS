@@ -1,0 +1,13 @@
+# Changes to anything under .github/ (workflows, scripts, and this file) need
+# approval from a code owner before they can be merged into main.
+/.github/ @NathanielJS1541
+
+# Changes to the .gitignore, contribution guidelines, and LICENSE need approval
+# from a code owner before they can be merged into main. README.md is not
+# included here as users can add themselves to the contributors table.
+/.gitignore @NathanielJS1541
+/CONTRIBUTING.md @NathanielJS1541
+/LICENSE @NathanielJS1541
+
+# Add each user as the code owner for their own directory.
+/nat/ @NathanielJS1541
