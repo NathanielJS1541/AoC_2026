@@ -85,7 +85,9 @@ Here you can get links to the `README`s within everyone's directory.
 By contributing to this repository, you agree that all contributions are
 licensed under the
 [GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.txt).
-Please review the [LICENSE](./LICENSE) for the full terms and license text.
+You retain copyright in your contributions; this license does not transfer
+copyright ownership to the repository owner or other contributors. Please review
+the [LICENSE](./LICENSE) for the full terms and license text.
 
 ```
 SPDX-License-Identifier: AGPL-3.0-only
