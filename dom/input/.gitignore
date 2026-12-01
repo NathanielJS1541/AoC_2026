@@ -1,0 +1,6 @@
+# Ignore the real input to the puzzle
+*.txt
+
+# Allow the test input to the puzzle, the one that's the same for everyone from
+# the example in the puzzle explanation
+!example-*.txt
