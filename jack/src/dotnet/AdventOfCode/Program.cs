@@ -1,31 +1,29 @@
-﻿using Day01;
-using System;
-using System.Globalization;
+﻿using System;
 using System.IO;
 using System.Security;
 using System.Text.RegularExpressions;
+using AdventOfCode.Interfaces;
+using AdventOfCode.Registry;
 
 namespace AdventOfCode
 {
     public class Program
     {
+        /// <summary>
+        /// Coordinator for running the solutions. 
+        /// the
+        /// </summary>
+        /// <param name="args"> args[0] should be the file path. args[1] should be the day (this must contain the word day followed by a number. White space is ignored"</param>
         static void Main(string[] args)
         {
 
             string inputFilePath = ParsePath(args[0]);
-
             int day = ParseDay(args[1]);
 
-            switch (day)
-            {
-                case 1:
-                    Day1.RunBaseSolution(inputFilePath);
-                    Day1.RunExtendedSolution(inputFilePath);
-                    break;
-                default:
-                    throw new NotImplementedException("Solution for this day has not yet been implemented.");
-            }
+            IDay daySolution = SolutionRegistry.GetSolution(day);
 
+            daySolution.RunBaseSolution(inputFilePath);
+            daySolution.RunExtendedSolution(inputFilePath);
         }
 
         /// <summary>
