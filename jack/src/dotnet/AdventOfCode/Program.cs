@@ -20,7 +20,7 @@ namespace AdventOfCode
             {
                 case 1:
                     Day1.RunBaseSolution(inputFilePath);
-                    Day1.RunExtendedSoluton(inputFilePath);
+                    Day1.RunExtendedSolution(inputFilePath);
                     break;
                 default:
                     throw new NotImplementedException("Solution for this day has not yet been implemented.");
