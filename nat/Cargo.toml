@@ -1,0 +1,13 @@
+[package]
+name = "nats_aoc_2026"
+version = "0.0.0"
+authors = ["Nathaniel Struselis <nathaniel.struselis@hotmail.co.uk>"]
+edition = "2024"
+description = "Solutions for Advent of Code 2026, written in Rust."
+readme = "README.md"
+license = "AGPL-3.0-only"
+# Disable publishing to a registry like crates.io.
+publish = false
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
