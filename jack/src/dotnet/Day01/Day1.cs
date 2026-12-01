@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics.Eventing.Reader;
 using System.IO;
 using System.Linq;
@@ -14,10 +15,34 @@ namespace Day01
         public static void RunBaseSolution(string path)
         {
             int[] inputArray = ParseInputFile(path);
-            int[] topThreeMostFrequent = 
+            int[] topThreeMostFrequent = TopKFrequentItems(inputArray, 3);
+
+            Console.WriteLine($"The basic puzzle solution is {MultiplyArrayElements(topThreeMostFrequent)}");
+         
         }
         public static void RunExtendedSolution(string path)
         {
+            int[] inputArray = ParseInputFile(path);
+            int[] topThreeMostFrequent = BottomKFrequentItems(inputArray, 3);
+
+            Console.WriteLine($"The extended puzzle solution is {MultiplyArrayElements(topThreeMostFrequent)}");
+        }
+
+        /// <summary>
+        /// Multiplies all array elements by eachother.
+        /// </summary>
+        /// <param name="array"> array containing integers.</param>
+        /// <returns> all numbers in the array multiplied together.</returns>
+        private static int MultiplyArrayElements(int[] array)
+        {
+            int runningMultiple = 1;
+
+            foreach(int num in array)
+            {
+                runningMultiple *= num;
+            }
+
+            return runningMultiple;
 
         }
         private static int[] ParseInputFile(string path)
@@ -50,9 +75,6 @@ namespace Day01
         /// </summary>
          private static int[] TopKFrequentItems(int[] inputArray, int k)
         {
-            if (inputArray.Length == k)
-                return inputArray;
-
             var map = new Dictionary<int, int>();
 
             foreach (var num in inputArray)
@@ -100,6 +122,61 @@ namespace Day01
             }
 
             return topKValues;
+        }
+
+        /// <summary>
+        /// This implements a bucket sort algorithm to determine the k least frequent items in a list of integers.
+        /// </summary>
+        private static int[] BottomKFrequentItems(int[] inputArray, int k)
+        {
+            var map = new Dictionary<int, int>();
+
+            foreach (var num in inputArray)
+            {
+
+                if (!map.ContainsKey(num))
+                {
+                    map.Add(num, 0);
+                }
+
+                map[num]++;
+            }
+
+            var frequencyBuckets = new List<int>[inputArray.Length + 1];
+
+            foreach (var point in map)
+            {
+
+                if (frequencyBuckets[point.Value] == null)
+                    frequencyBuckets[point.Value] = new List<int>();
+
+                frequencyBuckets[point.Value].Add(point.Key);
+
+            }
+
+            int topKIndex = 0;
+            int[] bottomKValues = new int[k];
+
+            // start at 1 to skip zeroth frequency bin as this is useless
+            for (int i = 1; i < frequencyBuckets.Length && topKIndex < k; i++)
+            {
+                if (frequencyBuckets[i] != null)
+                {
+                    foreach (var bucket in frequencyBuckets[i])
+                    {
+
+                        bottomKValues[topKIndex++] = bucket;
+
+                        if (topKIndex >= k)
+                        {
+                            break;
+                        }
+
+                    }
+                }
+            }
+
+            return bottomKValues;
         }
 
     }
