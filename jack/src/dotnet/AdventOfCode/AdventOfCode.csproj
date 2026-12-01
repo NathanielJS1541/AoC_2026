@@ -45,15 +45,17 @@
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Registry\SolutionRegistry.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Day01\Day01.csproj">
+    <ProjectReference Include="..\DaySolutions\DaySolutions.csproj">
       <Project>{dbe37cca-da29-47be-ae33-9808ed1e74ca}</Project>
-      <Name>Day01</Name>
+      <Name>DaySolutions</Name>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
