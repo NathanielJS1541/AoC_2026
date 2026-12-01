@@ -1,6 +1,8 @@
 // Day 01 solution for Advent of Code 2026.
 //
-// SPDX-License-Identifier: AGPL-3.0-only.
+// Copyright (C) 2026 Nathaniel Struselis
+// SPDX-License-Identifier: AGPL-3.0-only
+// See LICENSE in the project root for the full license text.
 
 use std::error::Error;
 
