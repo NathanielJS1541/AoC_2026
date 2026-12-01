@@ -13,7 +13,7 @@ Manchester, by one human and zero robots.
 
 =head2 Usage
 
-First, install Raku.
+First, install L<Raku|https://raku.org/>.
 
 To run challenge day 1 of Advent of Code:
 
@@ -63,9 +63,9 @@ sub day1($input)
 }
 
 multi MAIN(
-  Bool :$man! #= Print the manual
+    Bool :$man! #= Print the manual
 ) {
-  say pod2text $=pod;
+    say pod2text $=pod;
 }
 
 multi MAIN(
