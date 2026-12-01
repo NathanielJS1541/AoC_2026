@@ -78,7 +78,7 @@ Here you can get links to the `README`s within everyone's directory.
 
 |                     **Contributor**                    | **Score** |      **Solutions**      |
 |:------------------------------------------------------:|:---------:|:-----------------------:|
-| [@NathanielJS1541](https://github.com/NathanielJS1541) |     0     | [nat/](./nat/README.md) |
+| [@NathanielJS1541](https://github.com/NathanielJS1541) |     18    | [nat/](./nat/README.md) |
 
 ## License
 
