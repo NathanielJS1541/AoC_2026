@@ -23,16 +23,20 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     // read the file into a string.
     let input = input::load(&options.input)?;
 
-    // Solve the challenge for the specified day using the loaded input.
-    let (part1, part2) = match options.day {
-        1 => days::day01::solve(&input)?,
+    // Use dynamic dispatch to select the appropriate day's implementation based
+    // on the day specified in the command-line arguments.
+    let day: &dyn days::Day = match options.day {
+        1 => &days::day01::Day01,
         _ => return Err(format!("Invalid day: {}", options.day).into()),
     };
 
+    // Solve the challenge for the specified day using the loaded input.
+    let solution = day.solve(&input)?;
+
     // Print the computed answer to standard output.
     println!("Day {0:02} Solutions:", options.day);
-    println!("Part 1: {part1}");
-    println!("Part 2: {part2}");
+    println!("Part 1: {}", solution.part1);
+    println!("Part 2: {}", solution.part2);
 
     // Return success to indicate the program executed without errors.
     Ok(())
