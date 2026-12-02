@@ -7,8 +7,8 @@
     <ProjectGuid>{DBE37CCA-DA29-47BE-AE33-9808ED1E74CA}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>Day01</RootNamespace>
-    <AssemblyName>Day01</AssemblyName>
+    <RootNamespace>AdventOfCode</RootNamespace>
+    <AssemblyName>DaySolutions</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
@@ -43,8 +43,11 @@
   <ItemGroup>
     <Compile Include="Attributes\DayAttribute.cs" />
     <Compile Include="day1\Day1.cs" />
+    <Compile Include="day2\day2.cs" />
     <Compile Include="Interfaces\IDay.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Types\CircularDoublyLinkedList.cs" />
+    <Compile Include="Types\MinHeap.cs" />
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
