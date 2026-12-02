@@ -7,38 +7,37 @@
 use std::collections::HashMap;
 use std::error::Error;
 
-/// Solve the Day 01 challenge for Advent of Code 2026.
-///
-/// # Arguments
-///
-/// * `input` - A string slice containing the input for the challenge.
-///
-/// # Returns
-///
-/// A `Result` containing the answers to both parts of the challenge as a tuple
-/// of `String`s if successful, or an error if the solution could not be
-/// computed.
-pub fn solve(input: &str) -> Result<(String, String), Box<dyn Error>> {
-    // Get the ID counts from the input, sorted by count in descending order.
-    let sorted_id_counts = get_sorted_id_counts(input);
+use super::{Day, Solution};
 
-    // Get the product of the 3 most common IDs for part 1.
-    let part1 = sorted_id_counts
-        .iter()
-        .take(3)
-        .map(|(id, _)| id.parse::<u32>())
-        .product::<Result<u32, _>>()?;
+pub struct Day01;
 
-    // Get the product of the 3 least common IDs for part 2.
-    let part2 = sorted_id_counts
-        .iter()
-        .rev()
-        .take(3)
-        .map(|(id, _)| id.parse::<u32>())
-        .product::<Result<u32, _>>()?;
+impl Day for Day01 {
+    fn solve(&self, input: &str) -> Result<Solution, Box<dyn Error>> {
+        // Get the ID counts from the input, sorted by count in descending
+        // order.
+        let sorted_id_counts = get_sorted_id_counts(input);
 
-    // Return the answers to both parts of the challenge as a tuple.
-    Ok((part1.to_string(), part2.to_string()))
+        // Part 1: Get the product of the 3 most common IDs.
+        let part1 = sorted_id_counts
+            .iter()
+            .take(3)
+            .map(|(id, _)| id.parse::<u32>())
+            .product::<Result<u32, _>>()?;
+
+        // Part 2: Get the product of the 3 least common IDs.
+        let part2 = sorted_id_counts
+            .iter()
+            .rev()
+            .take(3)
+            .map(|(id, _)| id.parse::<u32>())
+            .product::<Result<u32, _>>()?;
+
+        // Return the Solution containing the computed answers for both parts.
+        Ok(Solution {
+            part1: part1.to_string(),
+            part2: part2.to_string(),
+        })
+    }
 }
 
 /// Get a sorted vector of IDs and the number of times they appeared in the
