@@ -1,0 +1,34 @@
+# A workflow that runs on every pull request.
+#
+# Currently, this just checks if a fast-forward merge is possible. For more
+# information, see https://github.com/sequoia-pgp/fast-forward.
+name: Pull Request
+
+# Run the workflow on every pull request event to re-evaluate if a
+# fast-forward merge is possible.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+jobs:
+  # Check whether a fast-forward merge is possible for the pull request.
+  check-fast-forward:
+    runs-on: ubuntu-latest
+
+    permissions:
+      # Read permission is needed to check the repository contents.
+      contents: read
+      # Write permission for both pull-requests and issues is needed to be able
+      # to post a comment to a pull request.
+      pull-requests: write
+      issues: write
+
+    steps:
+      - name: Checking if fast forwarding is possible
+        uses: sequoia-pgp/fast-forward@ea7628bedcb0b0b96e94383ada458d812fca4979
+        with:
+          # Do not perform the merge, only check if fast forwarding is possible.
+          merge: false
+          # Always post a comment on the pull request to indicate whether fast
+          # forwarding is possible.
+          comment: always
