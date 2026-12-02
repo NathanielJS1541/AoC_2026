@@ -43,6 +43,7 @@
   <ItemGroup>
     <Compile Include="Attributes\DayAttribute.cs" />
     <Compile Include="day1\Day1.cs" />
+    <Compile Include="day2\day2.cs" />
     <Compile Include="Interfaces\IDay.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
