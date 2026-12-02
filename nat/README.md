@@ -16,6 +16,6 @@ line argument to select the day, and pass in the path to the input file.
 2. Navigate to `nat/` in a terminal.
 3. Build and run the program, selecting a day and an input file:
    ```sh
-   cargo run -- --day 1 --input path/to/input.txt
-   cargo run -- -d 1 -i path/to/input.txt
+   cargo run -- --day 1 --input path/to/input.txt # long form
+   cargo run -- -d 1 -i path/to/input.txt # short form
    ```
