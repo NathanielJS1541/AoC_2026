@@ -20,7 +20,7 @@ namespace AdventOfCode.Types
         /// Inserts new node inbetween the current end and current head. 
         /// </summary>
         /// <param name="data">Value to store in the list.</param>
-        public void InsertNodeBetweenEndAndStart(T data)
+        public void InsertNodeAtEnd(T data)
         {
             Node<T> newNode = new Node<T>(data);
 
@@ -28,6 +28,7 @@ namespace AdventOfCode.Types
             {
                 _head = newNode;
                 _current = newNode;
+                _tail = newNode; 
             }
 
             newNode.PreviousNode = _current;
