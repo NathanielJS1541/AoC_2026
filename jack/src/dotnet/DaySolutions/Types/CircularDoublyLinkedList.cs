@@ -1,11 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Day01.Types
+﻿
+namespace AdventOfCode.Types
 {
     /// <summary>
     /// Implementation of a rudimentary circular doubly linked list.
