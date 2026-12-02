@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../DaySolutions/DaySolutions.csproj" Id="dbe37cca-da29-47be-ae33-9808ed1e74ca" />
+  <Project Path="AdventOfCode.csproj" Id="d7b1372a-b0ab-4567-adee-5b5525b03b35" />
+</Solution>
