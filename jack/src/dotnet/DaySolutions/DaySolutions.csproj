@@ -46,6 +46,7 @@
     <Compile Include="day2\day2.cs" />
     <Compile Include="Interfaces\IDay.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Types\CircularDoublyLinkedList.cs" />
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
