@@ -76,11 +76,12 @@ AoC                    # Repository root.
 
 Here you can get links to the `README`s within everyone's directory.
 
-|                     **Contributor**                    | **Score** |       **Solutions**      |
-|:------------------------------------------------------:|:---------:|:------------------------:|
-|          [@AedanM](https://github.com/AedanM)          |     16    | [aedan/](./aedan/README) |
-| [@dominicmason555](https://github.com/dominicmason555) |     14    |  [dom/](./dom/README.md) |
-| [@NathanielJS1541](https://github.com/NathanielJS1541) |     18    |  [nat/](./nat/README.md) |
+|                     **Contributor**                    | **Score** |       **Solutions**       |
+|:------------------------------------------------------:|:---------:|:-------------------------:|
+|          [@AedanM](https://github.com/AedanM)          |     16    |  [aedan/](./aedan/README) |
+| [@dominicmason555](https://github.com/dominicmason555) |     14    |  [dom/](./dom/README.md)  |
+|       [@Chimpnoid](https://github.com/Chimpnoid)       |     12    | [jack/](./jack/README.md) |
+| [@NathanielJS1541](https://github.com/NathanielJS1541) |     18    |  [nat/](./nat/README.md)  |
 
 ## License
 

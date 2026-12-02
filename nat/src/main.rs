@@ -24,15 +24,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let input = input::load(&options.input)?;
 
     // Solve the challenge for the specified day using the loaded input.
-    let answer = match options.day {
+    let (part1, part2) = match options.day {
         1 => days::day01::solve(&input)?,
         _ => return Err(format!("Invalid day: {}", options.day).into()),
     };
 
     // Print the computed answer to standard output.
-    println!("{answer}");
+    println!("Day {0:02} Solutions:", options.day);
+    println!("Part 1: {part1}");
+    println!("Part 2: {part2}");
 
-    // Return success to indicate the program executed without errors if it got
-    // this far.
+    // Return success to indicate the program executed without errors.
     Ok(())
 }
