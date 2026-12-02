@@ -36,7 +36,7 @@ namespace AdventOfCode
         {
             //This regex ensures the string contains the word day and a token and ignores whitespace.
             //
-            Match dayArgumentMatch = Regex.Match(day.ToLower(), @"^\s*day\s*(\S+)\s*$");
+            Match dayArgumentMatch = Regex.Match(day.ToLower(), @"^\s*d\s*a\s*y\s*(\S+)\s*$");
 
             if (!dayArgumentMatch.Success)
             {
