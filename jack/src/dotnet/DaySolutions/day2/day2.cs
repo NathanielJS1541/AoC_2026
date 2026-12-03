@@ -10,7 +10,7 @@ using System.Globalization;
 namespace AdventOfCode.day2
 {
     [DayAttribute(2)]
-    public class day2 : IDay
+    public class Day2 : IDay
     {
         /// <summary>
         /// Implements the basic solution for day 2.
