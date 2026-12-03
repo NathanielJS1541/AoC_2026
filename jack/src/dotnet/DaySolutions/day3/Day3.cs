@@ -8,7 +8,7 @@ using System.Runtime.ExceptionServices;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AdventOfCode.day3
+namespace AdventOfCode.Solutions
 {
     [DayAttribute(3)]
     public class Day3 : IDay

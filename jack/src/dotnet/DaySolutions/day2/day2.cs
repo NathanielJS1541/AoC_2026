@@ -7,7 +7,7 @@ using System;
 using System.IO;
 using System.Globalization;
 
-namespace AdventOfCode.day2
+namespace AdventOfCode.Solutions
 {
     [DayAttribute(2)]
     public class Day2 : IDay
