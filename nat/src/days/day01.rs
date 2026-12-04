@@ -19,7 +19,8 @@ use std::error::Error;
 /// of `String`s if successful, or an error if the solution could not be
 /// computed.
 pub fn solve(input: &str) -> Result<(String, String), Box<dyn Error>> {
-    let sorted_id_counts = get_sorted_id_counts(input)?;
+    // Get the ID counts from the input, sorted by count in descending order.
+    let sorted_id_counts = get_sorted_id_counts(input);
 
     // Get the product of the 3 most common IDs for part 1.
     let part1 = sorted_id_counts
@@ -49,10 +50,9 @@ pub fn solve(input: &str) -> Result<(String, String), Box<dyn Error>> {
 ///
 /// # Returns
 ///
-/// A `Result` containing a vector of `(ID, count)` pairs sorted by count in
-/// descending order, or an error if the counts could not be computed. If two
+/// A vector of `(ID, count)` pairs sorted by count in descending order. If two
 /// IDs have the same count, the IDs are sorted in ascending alphabetical order.
-fn get_sorted_id_counts(input: &str) -> Result<Vec<(String, u32)>, Box<dyn Error>> {
+fn get_sorted_id_counts(input: &str) -> Vec<(String, u32)> {
     // Count the occurrences of each ID into a HashMap, using the ID as the key.
     let mut id_counts: HashMap<String, u32> = HashMap::new();
     for line in input.lines() {
@@ -71,5 +71,5 @@ fn get_sorted_id_counts(input: &str) -> Result<Vec<(String, u32)>, Box<dyn Error
     });
 
     // Return the sorted vector of (ID, count) pairs.
-    Ok(sorted_id_counts)
+    sorted_id_counts
 }
