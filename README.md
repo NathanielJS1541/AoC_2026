@@ -56,7 +56,7 @@ Anyone contributing to this repository should review the
 Contributors should also follow this structure for consistency:
 
 ```text
-AoC                    # Repository root.
+AoC_2026               # Repository root.
  ├─ .github/           # GitHub Actions workflows: Here be dragons!
  ├─ .gitignore         # Repository root .gitignore file.
  ├─ CONTRIBUTING.md    # Contribution guidelines.
