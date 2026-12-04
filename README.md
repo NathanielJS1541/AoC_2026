@@ -80,8 +80,8 @@ Here you can get links to the `README`s within everyone's directory.
 |:------------------------------------------------------:|:---------:|:-------------------------:|
 |          [@AedanM](https://github.com/AedanM)          |     16    |  [aedan/](./aedan/README) |
 | [@dominicmason555](https://github.com/dominicmason555) |     14    |  [dom/](./dom/README.md)  |
-|       [@Chimpnoid](https://github.com/Chimpnoid)       |     44    | [jack/](./jack/README.md) |
-| [@NathanielJS1541](https://github.com/NathanielJS1541) |     54    |  [nat/](./nat/README.md)  |
+|       [@Chimpnoid](https://github.com/Chimpnoid)       |     60    | [jack/](./jack/README.md) |
+| [@NathanielJS1541](https://github.com/NathanielJS1541) |     72    |  [nat/](./nat/README.md)  |
 
 ## License
 
