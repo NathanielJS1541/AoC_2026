@@ -1,4 +1,4 @@
-// Main program entry point.
+// Main package entry point.
 //
 // Copyright (C) 2026 Nathaniel Struselis
 // SPDX-License-Identifier: AGPL-3.0-only
@@ -14,21 +14,18 @@ mod input;
 ///
 /// # Returns
 ///
-/// A `Result` indicating success or failure of the program execution.
+/// A `Result` indicating success or failure of the package execution.
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Parse command-line arguments.
     let options = cli::Options::parse();
 
+    // Find the registered implementation for the specified day. This will
+    // return an error if the day is not registered or if there are duplicates.
+    let day = days::find(options.day)?;
+
     // Load the input file specified by the command-line arguments. This will
     // read the file into a string.
     let input = input::load(&options.input)?;
-
-    // Use dynamic dispatch to select the appropriate day's implementation based
-    // on the day specified in the command-line arguments.
-    let day: &dyn days::Day = match options.day {
-        1 => &days::day01::Day01,
-        _ => return Err(format!("Invalid day: {}", options.day).into()),
-    };
 
     // Solve the challenge for the specified day using the loaded input.
     let solution = day.solve(&input)?;
