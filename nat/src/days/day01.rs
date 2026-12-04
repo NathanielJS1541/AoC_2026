@@ -7,20 +7,22 @@
 use std::collections::HashMap;
 use std::error::Error;
 
-use super::{Day, DayRegistration, Solution};
+use super::{Day, RegisteredDay, Solution};
 
 // Definition of the Day01 struct representing the solution for day 01.
 pub struct Day01;
 
-// Enter a DayRegistration instance for Day01 into the plugin registry.
-inventory::submit! { DayRegistration(&Day01) }
+// Enter a RegisteredDay containing a reference to a Day01 instance into the
+// plugin registry.
+inventory::submit! {
+    RegisteredDay {
+        number: 1,
+        instance: &Day01,
+    }
+}
 
 // Implementation of the Day trait for Day01.
 impl Day for Day01 {
-    fn number(&self) -> u8 {
-        1
-    }
-
     fn solve(&self, input: &str) -> Result<Solution, Box<dyn Error>> {
         // Get the ID counts from the input, sorted by count in descending
         // order.

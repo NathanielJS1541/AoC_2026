@@ -49,9 +49,9 @@ Because all of my solutions are implemented in a single package, I wanted to
 minimise the amount of churn when solving each day's challenge. To achieve this,
 I’ve created a `Day` trait for each day’s solution to implement. The
 [`inventory`](https://docs.rs/inventory/latest/inventory/index.html) crate
-collects `DayRegistration` values, each of which holds a reference to a `Day`
-implementation. The registrations can then be iterated over to find the
-requested day.
+collects `RegisteredDay` values, each of which holds a reference to a `Day`
+implementation along with the number of the day it represents. The registrations
+can then be iterated over to find the implementation of any given day.
 
 This allows each solution to be included in the main package with minimal
 change to the surrounding source.
@@ -76,21 +76,22 @@ AoC_2026                 # Repository root.
 
 1. Add a new module under [`src/days/`](./src/days/) and declare it in
    `src/days/mod.rs`. Note that the module should be private so that all
-   implementations are accessed through the `days::find(...)` function.
+   implementations are accessed through the `days::get_day(...)` function.
 2. Implement `Day` for the day's type in the new module.
-3. Register a `DayRegistration` instance for the new `Day` implementation with
-   the plugin registry:
+3. Register a `RegisteredDay` with the day number and a reference to the
+   implementation:
    ```rust
-   inventory::submit! { DayRegistration(&Day01) }
+   inventory::submit! {
+     RegisteredDay {
+       number: 1,
+       instance: &Day01,
+     }
+   }
    ```
-
-> [!NOTE]
-> The `DayRegistration` is required to give `inventory::submit!` a concrete
-> type, which wraps the different Day implementations.
 
 A couple of points worth noting with this use of the `inventory` crate:
 - The `Day` trait extends `Sync` so that `Day` implementations must be `Sync`
   because registered instances are shared.
 - It is possible to register two `Day` implementations with the same number.
-  When `days::find(...)` discovers a duplicate implementation for a given
+  When `days::get_day(...)` discovers a duplicate implementation for a given
   number, it will return an error.

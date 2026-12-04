@@ -8,8 +8,8 @@ use std::error::Error;
 
 // Modules containing the implementations for each day's challenge.
 //
-// These are not public to ensure that the find(...) function is used to access
-// `Day` implementations.
+// These are not public to ensure that the get_day(...) function is used to
+// access `Day` implementation instances.
 mod day01;
 
 /// A struct representing the solution to a day's challenge, containing answers
@@ -21,18 +21,12 @@ pub struct Solution {
     pub part2: String,
 }
 
-/// A trait representing a day's challenge, which can be solved given an input.
+/// A trait representing the solution to a day's challenge, which can be used to
+/// solve a given input.
 ///
 /// Implementations of this trait must implement `Sync`, as this is required by
 /// the inventory crate for collected types.
 pub trait Day: Sync {
-    /// Get the number of the day's challenge.
-    ///
-    /// # Returns
-    ///
-    /// The number of the day's challenge as an unsigned 8-bit integer.
-    fn number(&self) -> u8;
-
     /// Solve the day's challenge using the provided input string.
     ///
     /// # Arguments
@@ -46,49 +40,50 @@ pub trait Day: Sync {
     fn solve(&self, input: &str) -> Result<Solution, Box<dyn Error>>;
 }
 
-/// A struct to wrap a `Day` implementation for registration with the inventory
-/// crate, as the plugin registry requires concrete types.
-///
-/// This holds a reference to the `Day` implementation being registered.
-pub struct DayRegistration(pub &'static dyn Day);
+/// A day number and an instance of its associated `Day` implementation. This is
+/// used to register each implementation with the inventory crate.
+pub struct RegisteredDay {
+    /// The number of the day implementation.
+    pub number: u8,
 
-// Associate a plugin registry with the DayRegistration struct.
-inventory::collect!(DayRegistration);
+    /// A reference to an instance of the `Day` implementation.
+    pub instance: &'static dyn Day,
+}
 
-/// Find the registered implementation for a given day number.
+// Associate a plugin registry with the RegisteredDay struct.
+inventory::collect!(RegisteredDay);
+
+/// Get an instance of the `Day` implementation for the specified day number.
 ///
 /// # Arguments
 ///
-/// * `number` - The number of the day's challenge to find.
+/// * `number` - The number of the day implementation to get.
 ///
 /// # Returns
 ///
-/// A `Result` containing a reference to the registered `Day` implementation if
-/// found, or an error if no implementation is registered or if multiple
-/// implementations exist.
-pub fn find(number: u8) -> Result<&'static dyn Day, Box<dyn Error>> {
-    // Iterate over the inventory of registered day implementations, filtering
-    // to get only those that match the requested day number.
-    let mut matching = inventory::iter::<DayRegistration>
+/// A `Result` containing a reference to an instance of the `Day` implementation
+/// for the specified day number. The result will contain an error if no
+/// implementation is registered or if multiple implementations exist for a
+/// given day number.
+pub fn get_day(number: u8) -> Result<&'static dyn Day, Box<dyn Error>> {
+    // Find the RegisteredDays matching the requested day number.
+    let mut matching_days = inventory::iter::<RegisteredDay>
         .into_iter()
-        .filter(|registration| registration.0.number() == number);
+        .filter(|registration| registration.number == number);
 
-    // At this point, `matching` is an iterator over all registrations that
-    // match the requested day number. Get the first matching registration, or
-    // return an error if no matching registration is found.
-    let day = matching
+    // At this point, `matching_days` is an iterator over all RegisteredDays
+    // that match the requested day number. Get the first RegisteredDay, or
+    // return an error if no matching RegisteredDay is found.
+    let day = matching_days
         .next()
         .ok_or_else(|| format!("No implementations registered for day: {number}"))?;
 
-    // At this point, `day` is the first matching registration. Check if there
-    // are any additional matches, which would indicate duplicate registrations.
-    if matching.next().is_some() {
-        // If there is an additional match, return an error indicating duplicate
-        // registrations.
+    // At this point, `day` is the first matching RegisteredDay. If the iterator
+    // yields another item, it indicates a duplicate implementation.
+    if matching_days.next().is_some() {
         return Err(format!("Multiple implementations registered for day: {number}").into());
     }
 
-    // Return the matching Day implementation, which is the only implementation
-    // for the requested day number.
-    Ok(day.0)
+    // Return the reference to the `Day` implementation instance.
+    Ok(day.instance)
 }

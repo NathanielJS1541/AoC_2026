@@ -19,9 +19,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Parse command-line arguments.
     let options = cli::Options::parse();
 
-    // Find the registered implementation for the specified day. This will
-    // return an error if the day is not registered or if there are duplicates.
-    let day = days::find(options.day)?;
+    // Get a reference to an instance of the `Day` implementation for the
+    // specified day. This will return an error if the day is not registered or
+    // if there are duplicate implementations.
+    let day = days::get_day(options.day)?;
 
     // Load the input file specified by the command-line arguments. This will
     // read the file into a string.
