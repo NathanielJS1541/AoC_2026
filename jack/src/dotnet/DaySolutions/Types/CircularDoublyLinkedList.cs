@@ -1,5 +1,4 @@
-﻿
-namespace AdventOfCode.Types
+﻿namespace AdventOfCode.Types
 {
     /// <summary>
     /// Implementation of a rudimentary circular doubly linked list.

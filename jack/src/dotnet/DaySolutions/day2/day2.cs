@@ -1,11 +1,10 @@
-﻿using AdventOfCode.Interfaces;
-using AdventOfCode.Attributes;
-using AdventOfCode.Types;
+﻿using System;
 using System.Collections.Generic;
-using System.Data;
-using System;
 using System.IO;
-using System.Globalization;
+using AdventOfCode.Attributes;
+using AdventOfCode.Interfaces;
+using AdventOfCode.Types;
+
 
 namespace AdventOfCode.Solutions
 {

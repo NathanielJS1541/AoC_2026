@@ -1,14 +1,11 @@
-﻿using AdventOfCode.Attributes;
-using AdventOfCode.Interfaces;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.InteropServices.ComTypes;
-using System.Text;
-using System.Threading.Tasks;
+using AdventOfCode.Attributes;
+using AdventOfCode.Interfaces;
 
-namespace AdventOfCode.day4
+namespace AdventOfCode.Solutions
 {
 
     [DayAttribute(4)]

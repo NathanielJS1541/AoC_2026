@@ -1,12 +1,8 @@
-﻿using AdventOfCode.Attributes;
-using AdventOfCode.Interfaces;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Runtime.ExceptionServices;
-using System.Text;
-using System.Threading.Tasks;
+using AdventOfCode.Attributes;
+using AdventOfCode.Interfaces;
 
 namespace AdventOfCode.Solutions
 {
