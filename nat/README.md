@@ -22,6 +22,7 @@ made in this package.
   - [Build and Run](#build-and-run)
 - [Package Structure](#package-structure)
   - [Adding a New Challenge Solution](#adding-a-new-challenge-solution)
+- [Unit Tests](#unit-tests)
 
 ## Usage
 
@@ -95,3 +96,13 @@ A couple of points worth noting with this use of the `inventory` crate:
 - It is possible to register two `Day` implementations with the same number.
   When `days::get_day(...)` discovers a duplicate implementation for a given
   number, it will return an error.
+
+## Unit Tests
+
+I have written a few unit tests for various modules within this package, mainly
+because I wanted an excuse to try writing unit tests in Rust, and I have to say
+I'm a big fan! You can run all the unit tests for the package with the following
+command from the `nat/` directory:
+```sh
+cargo test
+```
