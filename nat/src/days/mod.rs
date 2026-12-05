@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // See LICENSE in the project root for the full license text.
 
-use std::error::Error;
+use std::{error::Error, fmt};
 
 // Modules containing the implementations for each day's challenge.
 //
@@ -53,6 +53,39 @@ pub struct RegisteredDay {
 // Associate a plugin registry with the RegisteredDay struct.
 inventory::collect!(RegisteredDay);
 
+/// Errors that can occur while looking up a registered day.
+#[derive(Debug, PartialEq, Eq)]
+#[non_exhaustive]
+pub enum DayLookupError {
+    /// No implementation is registered for the requested day number.
+    NotFound { number: u8 },
+
+    /// More than one implementation is registered for the requested day number.
+    Duplicate { number: u8 },
+}
+
+/// Display implementation for the `DayLookupError` enum. This provides human-readable
+/// error messages for each variant.
+impl fmt::Display for DayLookupError {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::NotFound { number } => {
+                write!(formatter, "No implementation registered for day: {number}")
+            }
+            Self::Duplicate { number } => {
+                write!(
+                    formatter,
+                    "Multiple implementations registered for day: {number}"
+                )
+            }
+        }
+    }
+}
+
+// Error trait implementation for the `DayLookupError` enum. This allows it to
+// be used as a standard error type in Rust.
+impl Error for DayLookupError {}
+
 /// Get an instance of the `Day` implementation for the specified day number.
 ///
 /// # Arguments
@@ -62,10 +95,9 @@ inventory::collect!(RegisteredDay);
 /// # Returns
 ///
 /// A `Result` containing a reference to an instance of the `Day` implementation
-/// for the specified day number. The result will contain an error if no
-/// implementation is registered or if multiple implementations exist for a
-/// given day number.
-pub fn get_day(number: u8) -> Result<&'static dyn Day, Box<dyn Error>> {
+/// for the specified day number, or a [`DayLookupError`] if no implementation
+/// is registered or if multiple implementations exist for that number.
+pub fn get_day(number: u8) -> Result<&'static dyn Day, DayLookupError> {
     // Find the RegisteredDays matching the requested day number.
     let mut matching_days = inventory::iter::<RegisteredDay>
         .into_iter()
@@ -76,12 +108,12 @@ pub fn get_day(number: u8) -> Result<&'static dyn Day, Box<dyn Error>> {
     // return an error if no matching RegisteredDay is found.
     let day = matching_days
         .next()
-        .ok_or_else(|| format!("No implementations registered for day: {number}"))?;
+        .ok_or(DayLookupError::NotFound { number })?;
 
     // At this point, `day` is the first matching RegisteredDay. If the iterator
     // yields another item, it indicates a duplicate implementation.
     if matching_days.next().is_some() {
-        return Err(format!("Multiple implementations registered for day: {number}").into());
+        return Err(DayLookupError::Duplicate { number });
     }
 
     // Return the reference to the `Day` implementation instance.
