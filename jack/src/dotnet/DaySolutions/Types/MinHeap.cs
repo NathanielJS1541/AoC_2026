@@ -18,13 +18,7 @@ namespace AdventOfCode.Types
         public TValue Peek()
         {
             if (_minHeap.Count == 0)
-            {
-
-                Console.WriteLine("Peeking at an empty heap is not allowed.");
                 throw new InvalidOperationException("Trying to access an empty heap.");
-
-            }
-                
 
             return _minHeap[0].Value;
         }
@@ -73,12 +67,7 @@ namespace AdventOfCode.Types
         {
             //Heap is empty.
             if (_minHeap.Count == 0) 
-            {
-
-                Console.WriteLine("Tried to access an empty min heap.");
                 throw new InvalidOperationException("Min heap is already at zero length");
-
-            }
 
             // This is the leaf with the lowest priority
             var lowestPriorityLeaf = _minHeap[0];

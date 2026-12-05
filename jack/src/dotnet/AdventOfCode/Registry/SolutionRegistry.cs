@@ -26,7 +26,6 @@ namespace AdventOfCode.Registry
                                                );
             if ( dayType == null )
             {
-                Console.WriteLine($"Day attribute for {day} cannot be found. Solution is either not implemented or missing attribute.");
                 throw new NotImplementedException($"Solution for day {day} is either not implemented or missing its attribute tag");
             }
 

@@ -21,22 +21,15 @@ namespace AdventOfCode.CommandLine
             Match dayArgumentMatch = Regex.Match(day.ToLower(), @"^\s*d\s*a\s*y\s*(\S+)\s*$");
 
             if (!dayArgumentMatch.Success)
-            {
-                Console.WriteLine("An invalid day input argument was provided.");
                 throw new ArgumentException("An invalid day input argument was provided.", nameof(day));
-            }
+            
 
             if (!int.TryParse(dayArgumentMatch.Groups[1].Value, out int dayNumber))
-            {
-                Console.WriteLine("The provided day argument could not be parsed into the day number.");
                 throw new ArgumentException("The provided day argument could not be parsed into a day number.", nameof(day));
-            }
+           
 
             if (dayNumber <= 0 || dayNumber >= 12)
-            {
-                Console.WriteLine("The provided day number is not within the days of Christmas.");
-                throw new ArgumentOutOfRangeException(nameof(dayNumber), dayNumber, "Day number must be between 1 and 12 inclusive.");
-            }
+                throw new ArgumentOutOfRangeException(nameof(dayNumber), dayNumber, "Day number must be between 1 and 12 inclusive.");     
 
             return dayNumber;
 
@@ -56,44 +49,34 @@ namespace AdventOfCode.CommandLine
                 string fullPath = Path.GetFullPath(path);
 
                 if (!File.Exists(fullPath))
-                {
-                    Console.WriteLine("Provided file path leads to a non-existent file.");
                     throw new FileNotFoundException("The file at the provided path does not exist.", Path.GetFileName(path));
-                }
 
                 if (Path.GetExtension(fullPath).ToLower() != ".txt")
-                {
-                    Console.WriteLine("The provided path points to an invalid file type.");
                     throw new ArgumentException("The provided path points to a file of invalid type.", nameof(path));
-                }
+                
 
                 return fullPath;
             }
             catch (ArgumentNullException)
             {
-                Console.WriteLine("The provided path was null.");
-                throw;
+                throw new ArgumentNullException(nameof(path), "The provided path was null.");
             }
             catch (ArgumentException)
-            {
-                Console.WriteLine("Path is of zero length, contains only white-space, contains invalid characters, or the system could not retrieve the absolute path.");
-                throw;
+            {                
+                throw new ArgumentException("Path is of zero length, contains only white-space, contains invalid characters, or the system could not retrieve the absolute path.", nameof(path));
             }
             catch (SecurityException)
-            {
-                Console.WriteLine("Lacking the required permissions to access the path provided.");
-                throw;
+            {                
+                throw new SecurityException("Lacking the required permissions to access the path provided.");
             }
 
             catch (NotSupportedException)
-            {
-                Console.WriteLine("A colon appears in the path somewhere other than the volume identifier");
-                throw;
+            {                
+                throw new NotSupportedException("A colon appears in the path somewhere other than the volume identifier");
             }
             catch (PathTooLongException)
             {
-                Console.WriteLine("The path provided exceeds the system defined maximum length");
-                throw;
+                throw new PathTooLongException("The path provided exceeds the system defined maximum length");
             }
         }
     }
