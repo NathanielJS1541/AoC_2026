@@ -75,7 +75,7 @@ AoC_2026                 # Repository root.
 ### Adding a New Challenge Solution
 
 1. Add a new module under [`src/days/`](./src/days/) and declare it in
-   `src/days/mod.rs`. Note that the module should be private so that all
+   `src/days.rs`. Note that the module should be private so that all
    implementations are accessed through the `days::get_day(...)` function.
 2. Implement `Day` for the day's type in the new module.
 3. Register a `RegisteredDay` with the day number and a reference to the
