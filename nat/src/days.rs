@@ -11,6 +11,7 @@ use std::{error::Error, fmt};
 // These are not public to ensure that the get_day(...) function is used to
 // access `Day` implementation instances.
 mod day01;
+mod day02;
 
 /// A struct representing the solution to a day's challenge, containing answers
 /// for both parts.
