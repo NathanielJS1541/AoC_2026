@@ -12,6 +12,7 @@ use std::{error::Error, fmt};
 // access `Day` implementation instances.
 mod day01;
 mod day02;
+mod day03;
 
 /// A struct representing the solution to a day's challenge, containing answers
 /// for both parts.
