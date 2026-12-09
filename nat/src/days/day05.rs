@@ -354,3 +354,355 @@ fn get_possible_display_values(
     // number of button presses has been reached.
     Ok(possible_display_values)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::{FancyMicrowave, FancyMicrowaveButton};
+
+    /// Helper function to initialise the `FancyMicrowave` display to a known
+    /// value and press a `FancyMicrowaveButton`, asserting the expected result.
+    ///
+    /// This constructs a new `FancyMicrowave` instance for each call to ensure
+    /// no state is accidentally shared between tests.
+    ///
+    /// # Arguments
+    ///
+    /// * `button` - The `FancyMicrowaveButton` to press.
+    /// * `initial_display` - The initial display value of the microwave.
+    /// * `expected_display` - The expected display value after pressing the button.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if pressing the button on the microwave fails.
+    fn press_and_assert(
+        button: &FancyMicrowaveButton,
+        initial_display: u32,
+        expected_display: u32,
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        // Ensure the microwave instance is not put into an invalid state.
+        assert!(
+            initial_display <= FancyMicrowave::MAX_DISPLAY_VALUE,
+            "Initial display value cannot exceed {}",
+            FancyMicrowave::MAX_DISPLAY_VALUE
+        );
+
+        // Create a new FancyMicrowave instance for each call, and set it to the
+        // initial display value.
+        let mut microwave = FancyMicrowave::new();
+        microwave.display = initial_display;
+
+        // Press the button. Any errors here should be propagated to the caller.
+        microwave.press(button)?;
+
+        // Assert that the resulting display value matches the expected value.
+        assert_eq!(microwave.display, expected_display);
+
+        Ok(())
+    }
+
+    #[test]
+    fn button_append() -> Result<(), Box<dyn std::error::Error>> {
+        // Create some append buttons with known values to test their behaviour,
+        // ensuring each button correctly applies its value to the microwave
+        // display.
+        for button_value in 0..=9 {
+            // Create the button corresponding to the current value.
+            let button = FancyMicrowaveButton::parse(&format!("[{}]", button_value))?;
+
+            // Test that the button correctly appends its value to the display
+            // when the rest of the digits can be shifted to the left.
+            //
+            // `initial_display` is 95 to ensure the digit can be appended.
+            press_and_assert(&button, 95, 950 + button_value)?;
+
+            // Test that the button correctly appends its value when the display
+            // is initially 0.
+            press_and_assert(&button, 0, button_value)?;
+
+            // Test that the button press does nothing when the digits cannot be
+            // shifted to the left.
+            press_and_assert(&button, 1234, 1234)?;
+        }
+
+        Ok(())
+    }
+
+    #[test]
+    fn button_backspace() -> Result<(), Box<dyn std::error::Error>> {
+        // Create a backspace button to test.
+        let button_backspace = FancyMicrowaveButton::parse("[bksp]")?;
+
+        // Test that the least significant digit from 4321 is removed correctly.
+        press_and_assert(&button_backspace, 4321, 432)?;
+
+        // Test that a single digit is removed correctly.
+        press_and_assert(&button_backspace, 7, 0)?;
+
+        // Test that the least significant digit from 19 is removed correctly.
+        press_and_assert(&button_backspace, 19, 1)?;
+
+        // Test that the least significant digit from 9621 is removed correctly.
+        press_and_assert(&button_backspace, 9621, 962)?;
+
+        // Test that pressing backspace on 0 leaves the display unchanged.
+        press_and_assert(&button_backspace, 0, 0)?;
+
+        Ok(())
+    }
+
+    #[test]
+    fn button_divide() -> Result<(), Box<dyn std::error::Error>> {
+        // Create some append buttons with known values to test their behaviour,
+        // ensuring each button correctly applies its value to the microwave
+        // display.
+        //
+        // Note: 0 is invalid for the division buttons as it would result in a
+        // divide by zero error, so can't be parsed into a FancyMicrowaveButton.
+        for button_value in 1..=9 {
+            // Create the button corresponding to the current value.
+            let button = FancyMicrowaveButton::parse(&format!("[/{}]", button_value))?;
+
+            // Test that the button correctly divides the display value by its
+            // value.
+            press_and_assert(&button, 4873, 4873 / button_value)?;
+
+            // Test that dividing 0 by any number results in 0.
+            press_and_assert(&button, 0, 0)?;
+
+            // Test that the division correctly tends towards 0.
+            press_and_assert(&button, 1, 1 / button_value)?;
+        }
+
+        Ok(())
+    }
+
+    #[test]
+    fn button_multiply() -> Result<(), Box<dyn std::error::Error>> {
+        // Create some append buttons with known values to test their behaviour,
+        // ensuring each button correctly applies its value to the microwave
+        // display.
+        for button_value in 0..=9 {
+            // Create the button corresponding to the current value.
+            let button = FancyMicrowaveButton::parse(&format!("[*{}]", button_value))?;
+
+            // Test that the button multiplies various display values correctly.
+            // Regardless of `button_value`, these should all leave the display
+            // in range.
+            press_and_assert(&button, 1, button_value)?;
+            press_and_assert(&button, 9, 9 * button_value)?;
+            press_and_assert(&button, 15, 15 * button_value)?;
+            press_and_assert(&button, 76, 76 * button_value)?;
+            press_and_assert(&button, 111, 111 * button_value)?;
+
+            // Test that multiplying 0 by any number results in 0.
+            press_and_assert(&button, 0, 0)?;
+
+            // For large `button_value`s, test that the button press is ignored
+            // if the multiplication would make the display go out of range.
+            //
+            // This can only be done when the result of the multiplication would
+            // be larger than the original value.
+            if button_value > 1 {
+                press_and_assert(&button, 5612, 5612)?;
+                press_and_assert(&button, 8531, 8531)?;
+                press_and_assert(&button, 9999, 9999)?;
+            }
+        }
+
+        Ok(())
+    }
+
+    #[test]
+    fn button_oct() -> Result<(), Box<dyn std::error::Error>> {
+        // Create an octal button to test.
+        let button_oct = FancyMicrowaveButton::parse("[oct]")?;
+
+        // Test various values that can be converted to octal correctly.
+        press_and_assert(&button_oct, 7, 7)?;
+        press_and_assert(&button_oct, 123, 173)?;
+        press_and_assert(&button_oct, 981, 1725)?;
+        press_and_assert(&button_oct, 3256, 6270)?;
+        press_and_assert(&button_oct, 4095, 7777)?;
+
+        // Test that 0 is correctly converted to an octal number.
+        press_and_assert(&button_oct, 0, 0)?;
+
+        // Test that the button press is ignored for values that cannot be
+        // represented in 4 octal digits.
+        press_and_assert(&button_oct, 4096, 4096)?;
+        press_and_assert(&button_oct, 5000, 5000)?;
+        press_and_assert(&button_oct, 6000, 6000)?;
+        press_and_assert(&button_oct, 9999, 9999)?;
+
+        Ok(())
+    }
+
+    #[test]
+    fn button_replace() -> Result<(), Box<dyn std::error::Error>> {
+        // Create some replace buttons to test.
+        let button_0_to_5 = FancyMicrowaveButton::parse("[0->5]")?;
+        let button_3_to_7 = FancyMicrowaveButton::parse("[3->7]")?;
+        let button_6_to_2 = FancyMicrowaveButton::parse("[6->2]")?;
+        let button_8_to_1 = FancyMicrowaveButton::parse("[8->1]")?;
+
+        // Explicitly test replacing the initial 0, as this is directly
+        // mentioned in the challenge.
+        press_and_assert(&button_0_to_5, 0, 5)?;
+
+        // Test various replacements that should succeed.
+        press_and_assert(&button_0_to_5, 20, 25)?;
+        press_and_assert(&button_0_to_5, 4030, 4535)?;
+        press_and_assert(&button_3_to_7, 3, 7)?;
+        press_and_assert(&button_3_to_7, 1332, 1772)?;
+        press_and_assert(&button_6_to_2, 6, 2)?;
+        press_and_assert(&button_6_to_2, 6616, 2212)?;
+        press_and_assert(&button_8_to_1, 8, 1)?;
+        press_and_assert(&button_8_to_1, 8128, 1121)?;
+
+        // Test that replacements do not alter the display when the digit they
+        // are supposed to replace is not present.
+        press_and_assert(&button_0_to_5, 1234, 1234)?;
+        press_and_assert(&button_3_to_7, 124, 124)?;
+        press_and_assert(&button_6_to_2, 145, 145)?;
+        press_and_assert(&button_8_to_1, 567, 567)?;
+
+        Ok(())
+    }
+
+    #[test]
+    fn initial_microwave_display() {
+        // The challenge states that the microwave display should start at 0.
+        let microwave = FancyMicrowave::new();
+        assert_eq!(microwave.display, 0);
+    }
+
+    #[test]
+    fn microwave_display_max_limit() {
+        // Create some button strings that can increase the display value.
+        let buttons = vec![
+            "[1]",   // Append 1 to the display value.
+            "[9]",   // Append 9 to the display value.
+            "[*2]",  // Multiply the display value by 2.
+            "[*9]",  // Multiply the display value by 9.
+            "[oct]", // Convert the value to its octal representation.
+        ];
+
+        // Press each button and ensure that the display does not increase, as
+        // the microwave display is limited to 4 characters.
+        for button_string in buttons {
+            // Try and parse the button string.
+            let button = FancyMicrowaveButton::parse(button_string)
+                .expect(&format!("Failed to parse button '{}'", button_string));
+
+            // Try and press the button on a microwave set to the maximum
+            // 4-digit display value (9999), asserting that the display value
+            // did not increase, as the button presses should be skipped.
+            let press_result = press_and_assert(&button, 9999, 9999);
+            assert!(
+                press_result.is_ok(),
+                "Pressing button '{}' failed",
+                button_string
+            );
+        }
+    }
+
+    #[test]
+    fn microwave_display_min_limit() {
+        // Create some button strings that can decrease the display value.
+        let buttons = vec![
+            "[/2]",   // Divide by 2.
+            "[/9]",   // Divide by 9.
+            "[bksp]", // Backspace.
+        ];
+
+        // Press each button and ensure that the display does not change.
+        for button_string in buttons {
+            // Try and parse the button string.
+            let button = FancyMicrowaveButton::parse(button_string)
+                .expect(&format!("Failed to parse button '{}'", button_string));
+
+            // Try and press the button on a microwave with a display value of
+            // 0, asserting that the display value doesn't change. The backing
+            // type is a `u32`, so can't go negative, but test that the value
+            // hasn't wrapped around into a large positive number.
+            let press_result = press_and_assert(&button, 0, 0);
+            assert!(
+                press_result.is_ok(),
+                "Pressing button '{}' failed",
+                button_string
+            );
+        }
+    }
+
+    #[test]
+    fn parse_multiple_digit_buttons() {
+        // Create an array of multiple-digit button strings.
+        let invalid_buttons = vec![
+            "[12]", "[93]", "[00]", "[AB]", "[#!]", // Append.
+            "[*24]", "[*95]", "[*XY]", "[*?!]", // Multiply.
+            "[/36]", "[/97]", "[/00]", "[/CA]", "[//^]", // Divide.
+            "[18->23]", "[92->85]", "[BE->EF]", "[::->;;]", // Replace.
+        ];
+
+        // The challenge input seems to imply that the numbers on the buttons
+        // can only be single-digit numbers.
+        //
+        // Enforce this here, by asserting that all multi-digit buttons result
+        // in an error.
+        //
+        // If this assumption is incorrect, both parse tests will have to be
+        // combined to ensure that both single-digit and multi-digit buttons are
+        // parsed successfully.
+        for button_string in invalid_buttons {
+            assert!(
+                FancyMicrowaveButton::parse(button_string).is_err(),
+                "Button '{}' did not return an error during parsing",
+                button_string
+            );
+        }
+    }
+
+    #[test]
+    fn parse_single_digit_buttons() {
+        // Create an array of valid single-digit button strings.
+        let valid_buttons = vec![
+            "[1]", "[9]", // Append.
+            "[*2]", "[*9]", // Multiply.
+            "[/3]", "[/9]", // Divide.
+            "[1->2]", "[9->8]", // Replace.
+            "[oct]",  // Octal.
+            "[bksp]", // Backspace.
+        ];
+
+        // Ensure that all valid buttons are parsed successfully.
+        for button_string in valid_buttons {
+            assert!(
+                FancyMicrowaveButton::parse(button_string).is_ok(),
+                "Button '{}' did not parse successfully",
+                button_string
+            );
+        }
+
+        // Create an array of invalid single-digit button strings.
+        //
+        // Note: A button that would divide by zero should be considered
+        // invalid.
+        let invalid_buttons = vec![
+            "[]", // Empty button.
+            "[A]", "[#]", // Append with invalid numbers.
+            "[*C]", "[*@]", // Multiply with invalid numbers.
+            "[/0]", "[/C]", "[/^]", // Divide with invalid numbers.
+            "[A->F]", "[%->X]", // Replace with invalid numbers.
+            "[junk]", "[bleep]", "(bloop)", // Invalid button patterns.
+        ];
+
+        // Ensure that all invalid buttons are parsed as errors.
+        for button_string in invalid_buttons {
+            assert!(
+                FancyMicrowaveButton::parse(button_string).is_err(),
+                "Button '{}' did not return an error during parsing",
+                button_string
+            );
+        }
+    }
+}

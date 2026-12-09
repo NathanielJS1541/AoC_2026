@@ -99,10 +99,15 @@ A couple of points worth noting with this use of the `inventory` crate:
 
 ## Unit Tests
 
-I have written a few unit tests for various modules within this package, mainly
-because I wanted an excuse to try writing unit tests in Rust, and I have to say
-I'm a big fan! You can run all the unit tests for the package with the following
-command from the `nat/` directory:
+Initially, I wrote a few unit tests for some shared modules because I wanted an
+excuse to try writing unit tests in Rust. However, I found them particularly
+useful for some of the "more involved" days; I could write tests for how I
+wanted parsers or implementations to work, and keep track of my progress as I
+wrote the code. I could also add unit tests for edge cases I spotted, and
+ensure that I had properly fixed them.
+
+You can run all the unit tests for the package with the following command from
+the `nat/` directory:
 ```sh
 cargo test
 ```
