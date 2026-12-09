@@ -23,19 +23,24 @@ inventory::submit! {
 // Implementation of the Day trait for Day04.
 impl Day for Day04 {
     fn solve(&self, input: &str) -> Result<Solution, Box<dyn Error>> {
+        // The logic in this challenge assumes that the barcode is ASCII, as it
+        // operates on individual bytes as characters for performance. If the
+        // input contains non-ASCII characters, return an error.
+        if !input.is_ascii() {
+            return Err("Day 04 input must contain only ASCII characters".into());
+        }
+
         // Part 1: Calculate the minimum number of instructions needed to print
         // all of the barcodes in the input file, treating each line as a
         // separate barcode.
-        let mut multiple_barcode_instructions = 0;
-        for line in input.lines() {
-            let barcode = line.chars().collect::<Vec<char>>();
-            multiple_barcode_instructions += get_barcode_print_instructions(&barcode);
-        }
+        let multiple_barcode_instructions = input
+            .lines()
+            .map(|barcode| get_barcode_print_instructions(barcode.as_bytes()))
+            .sum::<usize>();
 
         // Part 2: Calculate the minimum number of instructions needed to print
-        // the input file as a single barcode, removing any "unintentional"
-        // newline characters.
-        let barcode = input.lines().collect::<String>().chars().collect::<Vec<char>>();
+        // the input file as a single barcode, removing any newline characters.
+        let barcode = input.lines().flat_map(str::bytes).collect::<Vec<u8>>();
         let single_barcode_instructions = get_barcode_print_instructions(&barcode);
 
         // Return the Solution containing the computed answers for both parts.
@@ -50,12 +55,12 @@ impl Day for Day04 {
 ///
 /// # Arguments
 ///
-/// * `barcode` - A slice of characters representing the barcode.
+/// * `barcode` - A slice of bytes representing the barcode.
 ///
 /// # Returns
 ///
 /// The minimum number of instructions needed to print the barcode.
-fn get_barcode_print_instructions(barcode: &[char]) -> usize {
+fn get_barcode_print_instructions(barcode: &[u8]) -> usize {
     // Iterate over the possible sizes of a repeating pattern in the barcode,
     // using brute force to check if a repeating pattern of that size can be
     // used to represent the entire barcode.
@@ -98,37 +103,37 @@ fn get_barcode_print_instructions(barcode: &[char]) -> usize {
 ///
 /// # Arguments
 ///
-/// * `barcode` - A reference to a slice of characters representing the barcode.
+/// * `barcode` - A reference to a slice of bytes representing the barcode.
 /// * `pattern_size` - The size of the repeating pattern to check for.
 ///
 /// # Returns
 ///
 /// `true` if a repeating pattern of the given size can represent the entire
 /// barcode, `false` otherwise.
-fn check_for_repeating_pattern(barcode: &[char], pattern_size: usize) -> bool {
+fn check_for_repeating_pattern(barcode: &[u8], pattern_size: usize) -> bool {
     // The pattern must start at the beginning of the barcode and repeat every
-    // `pattern_size` characters to fully represent the barcode.
+    // `pattern_size` bytes to fully represent the barcode.
     //
     // Check each position in the pattern to ensure that all corresponding
-    // characters in the barcode match, ignoring '?' characters.
+    // bytes in the barcode match, ignoring '?' characters.
     //
     // pattern_valid will be set to `false` if any position in the pattern has
     // conflicting colours, and will remain `true` otherwise.
     let mut pattern_valid = true;
     for pattern_index in 0..pattern_size {
         // Get all colours that appear at this position in the pattern, when it
-        // is repeated over the entire barcode.
+        // is repeated over the entire barcode slice.
         //
         // This is done by taking a slice of the barcode, starting with the
         // current pattern index, and then stepping by the pattern size to get
-        // all characters that should match this position in the pattern.
+        // all bytes that should match this position in the pattern.
         //
         // Note that '?' characters are filtered out, since they match any
         // colour.
         let mut possible_colours = barcode[pattern_index..]
             .iter()
             .step_by(pattern_size)
-            .filter(|&c| *c != '?');
+            .filter(|&c| *c != b'?');
 
         // Check if any "real" colours exist at this position in the pattern, as
         // some pattern positions may consist entirely of '?' characters in the
