@@ -13,6 +13,7 @@ use std::{error::Error, fmt};
 mod day01;
 mod day02;
 mod day03;
+mod day04;
 
 /// A struct representing the solution to a day's challenge, containing answers
 /// for both parts.
