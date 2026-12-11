@@ -30,9 +30,11 @@ mod tests {
 
     use super::Options;
 
-    /// The minimum valid day number for the Advent of Code challenge since 2025.
+    /// The minimum valid day number for the Advent of Code challenge since
+    /// 2025.
     const MIN_DAY: u8 = 1;
-    /// The maximum valid day number for the Advent of Code challenge since 2025.
+    /// The maximum valid day number for the Advent of Code challenge since
+    /// 2025.
     const MAX_DAY: u8 = 12;
 
     /// Helper function to parse command-line options from given day and input
@@ -41,7 +43,8 @@ mod tests {
     /// # Arguments
     ///
     /// * `day_number` - An optional string representing the day number.
-    /// * `input_path` - An optional string representing the path to the input file.
+    /// * `input_path` - An optional string representing the path to the input
+    ///   file.
     ///
     /// # Returns
     ///
@@ -136,8 +139,8 @@ mod tests {
 
     #[test]
     fn valid_cli_args_in_range() {
-        // Test all day values within the valid range (MIN_DAY..=MAX_DAY). All of these
-        // should be parsed successfully.
+        // Test all day values within the valid range (MIN_DAY..=MAX_DAY). All
+        // of these should be parsed successfully.
         for day in MIN_DAY..=MAX_DAY {
             let day_string = day.to_string();
             let input_string = format!("./input/day{:02}.txt", day);

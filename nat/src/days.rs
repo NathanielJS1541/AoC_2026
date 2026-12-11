@@ -68,8 +68,8 @@ pub enum DayLookupError {
     Duplicate { number: u8 },
 }
 
-/// Display implementation for the `DayLookupError` enum. This provides human-readable
-/// error messages for each variant.
+/// Display implementation for the `DayLookupError` enum. This provides
+/// human-readable error messages for each variant.
 impl fmt::Display for DayLookupError {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {

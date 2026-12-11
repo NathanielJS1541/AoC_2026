@@ -78,7 +78,8 @@ enum ButtonFunction {
     Backspace,
 }
 
-/// Represents a fancy microwave button with a specific function and optional operands.
+/// Represents a fancy microwave button with a specific function and optional
+/// operands.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 struct FancyMicrowaveButton {
     /// The function that this button performs.
@@ -103,8 +104,10 @@ impl FancyMicrowaveButton {
     /// # Arguments
     ///
     /// * `function` - The function that this button will perform.
-    /// * `left_operand` - The left operand for the button function, if applicable.
-    /// * `right_operand` - The right operand for the button function, if applicable.
+    /// * `left_operand` - The left operand for the button function, if
+    ///   applicable.
+    /// * `right_operand` - The right operand for the button function, if
+    ///   applicable.
     ///
     /// # Returns
     ///
@@ -222,7 +225,8 @@ impl FancyMicrowave {
     ///
     /// # Returns
     ///
-    /// * `Ok(())` if the button press was successful and the display was updated.
+    /// * `Ok(())` if the button press was successful and the display was
+    ///   updated.
     /// * `Err` if the button press was invalid or missing required operands.
     fn press(&mut self, button: &FancyMicrowaveButton) -> Result<(), Box<dyn Error>> {
         // Determine the new display value that should be shown on the microwave
@@ -369,7 +373,8 @@ mod tests {
     ///
     /// * `button` - The `FancyMicrowaveButton` to press.
     /// * `initial_display` - The initial display value of the microwave.
-    /// * `expected_display` - The expected display value after pressing the button.
+    /// * `expected_display` - The expected display value after pressing the
+    ///   button.
     ///
     /// # Errors
     ///

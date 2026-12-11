@@ -72,7 +72,8 @@ impl Tree {
 ///
 /// # Arguments
 ///
-/// * `trees` - A reference to a `HashSet` containing all `Tree` instances on the map.
+/// * `trees` - A reference to a `HashSet` containing all `Tree` instances on
+///   the map.
 ///
 /// # Returns
 ///
@@ -141,7 +142,8 @@ fn count_tree_squares(trees: &HashSet<Tree>) -> (usize, usize) {
 ///
 /// # Arguments
 ///
-/// * `input` - A string slice representing the map, where '#' indicates tree and '.' indicates empty space.
+/// * `input` - A string slice representing the map, where '#' indicates tree
+///   and '.' indicates empty space.
 ///
 /// # Returns
 ///
