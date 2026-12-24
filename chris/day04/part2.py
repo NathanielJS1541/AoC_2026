@@ -5,7 +5,7 @@ uhhhh the part1 bruteforce approach might be fucked here
 Obviously we can't check every possible permutation of completed barcode
 because for my input that's 7^13317 = 10^11254 possible permutations.
 
-New plan. Should've done this from the beginning:
+New plan:
 
 1. My input uses all 7 colours, so the shortest instruction must be at least 7 chars long.
    Take the first 7 chars of damaged barcode (even if they contain ?) and repeat them to
