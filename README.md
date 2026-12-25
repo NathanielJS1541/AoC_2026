@@ -79,10 +79,10 @@ Here you can get links to the `README`s within everyone's directory.
 |                     **Contributor**                    | **Score** |        **Solutions**        |
 |:------------------------------------------------------:|:---------:|:---------------------------:|
 |          [@AedanM](https://github.com/AedanM)          |     16    |   [aedan/](./aedan/README)  |
+|      [@EETomahawk](https://github.com/EETomahawk)      |     67    | [chris/](./chris/README.md) |
 | [@dominicmason555](https://github.com/dominicmason555) |     14    |   [dom/](./dom/README.md)   |
 |       [@Chimpnoid](https://github.com/Chimpnoid)       |     68    |  [jack/](./jack/README.md)  |
 | [@NathanielJS1541](https://github.com/NathanielJS1541) |     99    |   [nat/](./nat/README.md)   |
-|      [@EETomahawk](https://github.com/EETomahawk)      |     67    | [chris/](./chris/README.md) |
 
 ## License
 
